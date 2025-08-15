@@ -1,23 +1,38 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import quotes from './Quotes';
 import './App.css';
 
 function App() {
+  const getRandomQuote = () => quotes[Math.floor(Math.random() * quotes.length)];
+
+  const [quote, setQuote] = useState(getRandomQuote());
+
+  const handleNewQuote = () => setQuote(getRandomQuote());
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(`"${quote.text}" - ${quote.author}`);
+    alert("Copied to clipboard!");
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <div className="quote-box">
+        <p className="quote-text">“{quote.text}”</p>
+        <p className="quote-author">— {quote.author}</p>
+        <div className="buttons">
+          <button onClick={handleNewQuote}>New Quote</button>
+          <button onClick={handleCopy}>Copy</button>
+          <a
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
+              `"${quote.text}" - ${quote.author}`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tweet
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
